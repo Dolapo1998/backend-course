@@ -1,0 +1,43 @@
+name: Backend course
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Lab 9 tests and coverage
+        run: bash gradlew -p lab9 test jacocoTestReport
+
+      - name: Test and package the authenticated API
+        run: bash gradlew -p lab10 test shadowJar
+
+      - name: Build the Lab 11 Docker image
+        run: docker build -f lab11/Dockerfile -t task-api-lab11:ci .
+
+      - name: Save test reports and runnable JAR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-course-results
+          path: |
+            lab9/build/reports/
+            lab10/build/reports/
+            lab10/build/libs/task-api.jar
