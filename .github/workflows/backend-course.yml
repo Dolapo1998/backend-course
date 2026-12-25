@@ -32,7 +32,12 @@ jobs:
       - name: Build the Lab 11 Docker image
         run: docker build -f lab11/Dockerfile -t task-api-lab11:ci .
 
-      - name: Save test reports and runnable JAR
+      - name: Test and build Lab 12
+        run: |
+          bash gradlew -p lab12 test shadowJar
+          docker build -f lab12/Dockerfile -t task-api-lab12:ci .
+
+      - name: Save test reports and runnable JARs
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -41,3 +46,5 @@ jobs:
             lab9/build/reports/
             lab10/build/reports/
             lab10/build/libs/task-api.jar
+            lab12/build/reports/
+            lab12/build/libs/task-api.jar
