@@ -37,6 +37,11 @@ jobs:
           bash gradlew -p lab12 test shadowJar
           docker build -f lab12/Dockerfile -t task-api-lab12:ci .
 
+      - name: Test and build the final project
+        run: |
+          bash gradlew -p final-project test shadowJar
+          docker build -f final-project/Dockerfile -t task-api-final:ci .
+
       - name: Save test reports and runnable JARs
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,3 +53,5 @@ jobs:
             lab10/build/libs/task-api.jar
             lab12/build/reports/
             lab12/build/libs/task-api.jar
+            final-project/build/reports/
+            final-project/build/libs/task-api.jar
